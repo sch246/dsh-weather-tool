@@ -12,7 +12,7 @@ export function inspectProfile(packageName, packageRoot) {
   if (!existsSync(checkout) || !existsSync(home)) return { status: 'not-inspected', problems: ['Selected checkout or Home does not exist'] }
   const directory = join(home, 'profiles', profile)
   const problems = []
-  const report = { directory, status: 'inconsistent', dependency: null, lockDependency: null, resolvedPath: null, bundleCount: 0, matchesCandidate: false, problems }
+  const report = { directory, status: 'inconsistent', dependency: null, lockDependency: null, resolvedPath: null, bundleCount: 0, matchesCandidate: false, residualEntry: false, warnings: [], problems }
   try {
     const manifestFile = join(directory, 'package.json')
     const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : {}
@@ -25,8 +25,19 @@ export function inspectProfile(packageName, packageRoot) {
     }
     const installed = join(directory, 'node_modules', packageName)
     const entry = lstatSync(installed, { throwIfNoEntry: false })
-    if (entry) report.resolvedPath = realpathSync(installed)
-    const absent = report.dependency === null && report.lockDependency === null && !entry && report.bundleCount === 0
+    const absent = report.dependency === null && report.lockDependency === null && report.bundleCount === 0
+    if (entry) {
+      try { report.resolvedPath = realpathSync(installed) } catch (error) {
+        // An unreferenced broken link does not restore profile membership.
+        if (!absent || error.code !== 'ENOENT') throw error
+      }
+    }
+    if (absent && entry) {
+      report.residualEntry = true
+      report.warnings.push(report.resolvedPath
+        ? 'Profile membership is absent, but an unreferenced node_modules entry remains resolvable'
+        : 'Profile membership is absent, but an unreferenced broken node_modules entry remains')
+    }
     if (!absent) {
       if (report.dependency === null) problems.push('Profile dependency is missing')
       if (report.lockDependency?.specifier !== report.dependency) problems.push('Root lock importer specifier differs from profile dependency')
