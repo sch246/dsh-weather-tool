@@ -1,6 +1,6 @@
 # Weather tool intent
 
-Status: user-grounded draft with an alpha.2 installation route and pending acceptance evidence. Earlier candidate and deployment evidence is historical; the retained records do not establish an installed and verified realization against `dsh-v0.1.2-alpha.2`.
+Status: user-grounded draft with a reusable installation route and pending real-query acceptance evidence. Retained alpha.2 and earlier records are historical compatibility evidence, not the current target or proof of an installed realization.
 
 ## Map entry
 
@@ -75,11 +75,13 @@ This package is not a general weather-provider abstraction, a browser weather pa
 
 An import-free ESM entry can register a plain DSH tool definition and avoid unpublished Harness workspace dependencies. A profile bundle supplies the plugin identity while an id-targeted profile override supplies deployment configuration.
 
-## Current reality and open tensions
+The optional `dsh-tools` peer records the 0.1.6-alpha.2 Host API floor without adding an imported runtime dependency. Package and Bundle identities, output rendering and effect-owned registration remain plugin-owned.
 
-The next target is DeepSeek Harness `dsh-v0.1.2-alpha.2` at revision `0a53fb55bea101816fa226bb964ae2bed71c343b`. The Host-only contribution still requires no Harness source patch or browser client. Candidate 1 binds historical source and deployment evidence for an earlier target and is not selected for this state. Alpha.2 linked-package resolution, profile-local override, composed configuration, explicit and default real queries, forecast degradation, lifecycle-owned registration, and credential-preserving uninstall remain unestablished by the retained evidence.
+## Target conditions and open evidence
 
-Default inspection compares the selected profile dependency with its exact root lock importer, checks the installed package realpath and identity and the Bundle count, and reports any patch receipt summary. Installation consistency and matching this candidate package path are separate observations. Missing target variables report not-inspected; the lock reader uses the selected checkout CLI's installed js-yaml dependency.
+The Host-only contribution requires no Harness source patch or browser client. The alpha.2 target and candidate 1 bind historical compatibility and deployment evidence; neither selects the target for a later operation. This source targets official Harness 0.1.6-alpha.2 Bundle and tool-registration APIs. Linked-package resolution, profile-local override, composed configuration, explicit and default real queries, forecast degradation, lifecycle-owned registration, and credential-preserving uninstall require observation on the selected deployment.
+
+Default inspection compares the selected profile dependency with its exact root lock importer, checks the installed package realpath and identity and the Bundle count. Installation consistency and matching this candidate package path are separate observations. After a successful CLI transaction, setup requires both consistency and this candidate path; removal requires all installation records to be absent. Any mismatch fails the command. Missing target variables report not-inspected; the lock reader uses the selected checkout CLI's installed js-yaml dependency. This plugin owns no Host patch receipt.
 
 ## Maintenance verification
 

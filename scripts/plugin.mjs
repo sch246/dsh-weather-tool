@@ -46,7 +46,15 @@ function main() {
   const result = spawnSync(process.execPath, [cli, 'plugin', '--profile', profile, mutation,
     mutation === 'add' ? packageDirectory : name], { cwd: root, env: process.env, stdio: 'inherit' })
   if (result.error) throw result.error
-  process.exitCode = result.status ?? 1
+  if (result.status !== 0) {
+    process.exitCode = result.status ?? 1
+    return
+  }
+  const state = inspectProfile(name, packageDirectory)
+  console.log(JSON.stringify(state, null, 2))
+  if (mutation === 'add' ? state.status !== 'installed' || !state.matchesCandidate : state.status !== 'missing') {
+    throw new Error('Profile dependency, lockfile, package resolution and Bundle membership do not match the completed transaction')
+  }
 }
 
 try {

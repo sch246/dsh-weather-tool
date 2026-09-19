@@ -15,7 +15,7 @@ node scripts/plugin.mjs setup
 node scripts/plugin.mjs inspect
 ```
 
-For installation, set `DSH_CHECKOUT` to an absolute Harness checkout with `apps/cli/lib/bin.js`, `DSH_HOME` to an existing absolute Home directory, and `DSH_PROFILE` to the target profile name. All three are required; no installed CLI or default Home/profile is selected.
+For installation, set `DSH_CHECKOUT` to an absolute Harness 0.1.6-alpha.2 checkout with `apps/cli/lib/bin.js`, `DSH_HOME` to an existing absolute Home directory, and `DSH_PROFILE` to the target profile name. All three are required; no installed CLI or default Home/profile is selected. The optional tool-runtime peer records Host API compatibility without installing an additional runtime.
 
 ```sh
 export DSH_CHECKOUT=/absolute/path/to/deepseek-harness
@@ -26,7 +26,7 @@ node scripts/plugin.mjs setup --install
 
 This runs the selected checkout's built CLI directly with `plugin --profile "$DSH_PROFILE" add <absolute-repository>/packages/dsh-weather-tool`. The CLI owns dependency and Bundle registration. The script does not build Harness, supply deployment configuration, or restart services. Bash wrappers provide the same operations (`bash scripts/setup.sh --install`); the Node entry also works on Windows after setting the three environment variables in that shell.
 
-The root is now a private development workspace. Existing links to the old repository-root package must be replaced by the package-directory route above before activating this revision. Preserve the profile-local config override and verify dependency resolution, the profile lockfile, and Bundle membership together. There is no root runtime forwarding entry.
+The root is a private development workspace. Existing links to the old repository-root package must be replaced by the package-directory route above before activating this revision. Preserve the profile-local config override. After a successful CLI transaction, the script checks dependency resolution, the profile lockfile and Bundle membership together; installation also requires the resolved candidate directory to match. A mismatch fails the command. There is no root runtime forwarding entry.
 
 Then add an id-targeted override to that profile's local `cordis.patch.yml`:
 

@@ -2,10 +2,9 @@
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import { createRequire } from 'node:module'
-import { spawnSync } from 'node:child_process'
 
 /** Return installation consistency, or explicit reasons the selected target was not inspected. */
-export function inspectProfile(packageName, packageRoot, receiptName) {
+export function inspectProfile(packageName, packageRoot) {
   const { DSH_CHECKOUT: checkout, DSH_HOME: home, DSH_PROFILE: profile } = process.env
   if (!checkout || !home || !profile || !isAbsolute(checkout) || !isAbsolute(home) || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/u.test(profile)) {
     return { status: 'not-inspected', problems: ['Set absolute DSH_CHECKOUT and DSH_HOME, and an explicit DSH_PROFILE name'] }
@@ -51,22 +50,6 @@ export function inspectProfile(packageName, packageRoot, receiptName) {
   } catch (error) {
     // Invalid or unreadable deployment records prevent a consistency claim.
     problems.push(error instanceof Error ? error.message : String(error))
-  }
-  if (receiptName) {
-    const result = spawnSync('git', ['-C', checkout, 'rev-parse', '--git-path', receiptName], { encoding: 'utf8' })
-    if (result.status === 0) {
-      const path = resolve(checkout, result.stdout.trim())
-      report.receipt = { path, present: existsSync(path) }
-      if (report.receipt.present) {
-        try {
-          const fields = Object.fromEntries(readFileSync(path, 'utf8').split(/\r?\n/u).filter(line => line.includes('=')).map(line => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]))
-          for (const key of ['patch_sha256', 'patch_applied_by_setup', 'install_complete', 'host_head']) if (fields[key] !== undefined) report.receipt[key] = fields[key]
-        } catch (error) {
-          // Receipt read failures are reported separately from profile consistency.
-          report.receipt.error = error instanceof Error ? error.message : String(error)
-        }
-      }
-    } else report.receipt = { error: result.error?.message ?? result.stderr.trim() }
   }
   return report
 }
