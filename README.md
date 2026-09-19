@@ -70,4 +70,4 @@ node --check scripts/plugin.mjs
 node --test
 ```
 
-Root `build` and `typecheck` scripts perform these JavaScript syntax checks; they emit no artifacts and do not claim TypeScript analysis. Root `test` retains the existing `node --test` suite. The workspace pins `pnpm@10.17.1` and needs no dependency installation for these checks.
+Root `build` and `typecheck` scripts perform these JavaScript syntax checks; they emit no artifacts and do not claim TypeScript analysis. Root `test` runs the runtime mechanical checks and installer-record checks against a temporary successful CLI fixture. The latter verify rejection of missing install records or a stale Bundle; they do not establish real Host installation. The workspace pins `pnpm@10.17.1` and needs no dependency installation for these checks.
