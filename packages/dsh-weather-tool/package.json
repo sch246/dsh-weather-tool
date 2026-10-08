@@ -1,6 +1,6 @@
 {
   "name": "dsh-weather-tool",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A small DeepSeek Harness tool for QWeather current conditions and three-day forecasts.",
   "type": "module",
   "main": "./index.mjs",
@@ -34,7 +34,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.1.6-alpha.2 <0.2.0"
+    "@deepseek-ai/dsh-tools": "0.2.1-alpha.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-tools": {

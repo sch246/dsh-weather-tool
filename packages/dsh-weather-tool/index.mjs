@@ -78,13 +78,16 @@ export function createToken(config, nowSeconds = Math.floor(Date.now() / 1_000))
   return `${signingInput}.${signature}`
 }
 
-/** Perform one authenticated QWeather GET and reject transport or API errors. */
-export async function requestJson(config, endpoint, params, fetchImpl = globalThis.fetch) {
+/** Perform one authenticated QWeather GET; caller cancellation and request timeout abort transport. */
+export async function requestJson(config, endpoint, params, fetchImpl = globalThis.fetch, signal) {
+  signal?.throwIfAborted()
   const url = new URL(`https://${config.apiHost}${endpoint}`)
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value)
   const response = await fetchImpl(url, {
     headers: { Authorization: `Bearer ${createToken(config)}` },
-    signal: AbortSignal.timeout(config.timeoutMs),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(config.timeoutMs)])
+      : AbortSignal.timeout(config.timeoutMs),
   })
   if (!response.ok) {
     throw new Error(`QWeather HTTP ${response.status} ${response.statusText}`)
@@ -97,8 +100,8 @@ export async function requestJson(config, endpoint, params, fetchImpl = globalTh
 }
 
 /** Resolve one user-supplied place to the first matching QWeather city. */
-export async function searchCity(config, location, request = requestJson) {
-  const payload = await request(config, '/geo/v2/city/lookup', { location, lang: 'zh' })
+export async function searchCity(config, location, request = requestJson, signal) {
+  const payload = await request(config, '/geo/v2/city/lookup', { location, lang: 'zh' }, globalThis.fetch, signal)
   return Array.isArray(payload.location) && payload.location.length > 0 ? payload.location[0] : null
 }
 
@@ -119,16 +122,17 @@ function dayText(day) {
   return `${date} ${day.textDay ?? ''} ${day.tempMin ?? '?'}~${day.tempMax ?? '?'}℃`
 }
 
-/** Query current conditions and retain them when the optional forecast fails. */
-export async function getWeatherText(config, location, request = requestJson) {
+/** Retain current conditions on forecast failure; reject caller cancellation after transport settles. */
+export async function getWeatherText(config, location, request = requestJson, signal) {
   try {
-    const city = await searchCity(config, location, request)
+    signal?.throwIfAborted()
+    const city = await searchCity(config, location, request, signal)
     if (city === null) {
       return { location, text: `没有找到「${location}」对应的城市，换个城市名或坐标试试。` }
     }
 
     const label = cityLabel(city)
-    const realtime = await request(config, '/v7/weather/now', { location: city.id, unit: 'm' })
+    const realtime = await request(config, '/v7/weather/now', { location: city.id, unit: 'm' }, globalThis.fetch, signal)
     const current = realtime.now ?? {}
     const lines = [
       `📍 ${label} 当前天气`,
@@ -138,15 +142,17 @@ export async function getWeatherText(config, location, request = requestJson) {
     ]
 
     try {
-      const forecast = await request(config, '/v7/weather/3d', { location: city.id, unit: 'm' })
+      const forecast = await request(config, '/v7/weather/3d', { location: city.id, unit: 'm' }, globalThis.fetch, signal)
       if (Array.isArray(forecast.daily) && forecast.daily.length > 0) {
         lines.push(`未来三天：${forecast.daily.map(dayText).join('；')}`)
       }
-    } catch {
+    } catch (error) {
+      signal?.throwIfAborted()
       // Current conditions remain useful when the optional outlook is unavailable.
     }
     return { location: label, text: lines.join('\n') }
   } catch (error) {
+    signal?.throwIfAborted()
     return { location, text: `天气查询失败：${errorMessage(error)}` }
   }
 }
@@ -179,14 +185,14 @@ export function createWeatherTool(config, lookup = getWeatherText) {
       render: (_args, value) => [{ type: 'text', text: value.text }],
       presentationMeta: (_args, value) => ({ location: value.location }),
     },
-    async execute(args) {
+    async execute(args, exec) {
       if (args === null || typeof args !== 'object' || Array.isArray(args)) {
         throw new TypeError('get_weather arguments must be an object')
       }
       const location = typeof args.location === 'string' && args.location.trim() !== ''
         ? args.location.trim()
         : config.defaultLocation
-      return lookup(config, location)
+      return lookup(config, location, undefined, exec?.signal)
     },
   }
 }

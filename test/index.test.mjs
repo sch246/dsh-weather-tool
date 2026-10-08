@@ -7,6 +7,8 @@ import test from 'node:test'
 
 import {
   createToken,
+  createWeatherTool,
+  getWeatherText,
   requestJson,
   resolveConfig,
 } from '../packages/dsh-weather-tool/index.mjs'
@@ -71,6 +73,43 @@ test('requestJson sends the configured host, query, and bearer token', async () 
     assert.equal(observed.url.hostname, 'weather.example.invalid')
     assert.equal(observed.url.searchParams.get('location'), '101')
     assert.match(observed.init.headers.Authorization, /^Bearer [^.]+\.[^.]+\.[^.]+$/u)
+  } finally {
+    fixture.cleanup()
+  }
+})
+
+test('requestJson forwards caller cancellation to its transport', async () => {
+  const fixture = fixtureConfig()
+  try {
+    const caller = new AbortController()
+    const reason = new Error('caller cancelled weather')
+    const request = requestJson(fixture.config, '/v7/weather/now', { location: '101' }, async (_url, init) => {
+      caller.abort(reason)
+      init.signal.throwIfAborted()
+    }, caller.signal)
+    await assert.rejects(request, error => error === reason)
+  } finally {
+    fixture.cleanup()
+  }
+})
+
+test('caller cancellation during forecast rejects the tool after transport settles', async () => {
+  const fixture = fixtureConfig()
+  try {
+    const caller = new AbortController()
+    const reason = new Error('caller cancelled forecast')
+    let settled = false
+    const request = async (_config, endpoint, _params, _fetch, signal) => {
+      if (endpoint === '/geo/v2/city/lookup') return { location: [{ id: '101', name: 'Example City' }] }
+      if (endpoint === '/v7/weather/now') return { now: { temp: '1' } }
+      assert.equal(signal, caller.signal)
+      caller.abort(reason)
+      settled = true
+      signal.throwIfAborted()
+    }
+    const tool = createWeatherTool(fixture.config, (config, location, _request, signal) => getWeatherText(config, location, request, signal))
+    await assert.rejects(tool.execute({}, { signal: caller.signal }), error => error === reason)
+    assert.equal(settled, true)
   } finally {
     fixture.cleanup()
   }

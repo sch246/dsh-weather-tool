@@ -15,7 +15,7 @@ node scripts/plugin.mjs setup
 node scripts/plugin.mjs inspect
 ```
 
-For installation, set `DSH_CHECKOUT` to an absolute Harness 0.1.6-alpha.2 checkout with `apps/cli/lib/bin.js`, `DSH_HOME` to an existing absolute Home directory, and `DSH_PROFILE` to the target profile name. All three are required; no installed CLI or default Home/profile is selected. The optional tool-runtime peer records Host API compatibility without installing an additional runtime.
+For installation, set `DSH_CHECKOUT` to an absolute Harness 0.2.1-alpha.1 checkout with `apps/cli/lib/bin.js`, `DSH_HOME` to an existing absolute Home directory, and `DSH_PROFILE` to the target profile name. All three are required; no installed CLI or default Home/profile is selected. The optional tool-runtime peer pins the inspected Host API; native Harness compatibility checks reject other versions before installation and boot.
 
 ```sh
 export DSH_CHECKOUT=/absolute/path/to/deepseek-harness
@@ -48,7 +48,7 @@ Activate the configured profile through its managed service only when authorized
 
 The model can call `get_weather` with a city name, coordinates, or QWeather LocationID. Omitting `location` uses the locally configured default.
 
-The plugin fails during load when required configuration or the private key is unavailable. A failed three-day forecast does not discard successfully retrieved current conditions.
+The plugin fails during load when required configuration or the private key is unavailable. A failed three-day forecast does not discard successfully retrieved current conditions. Caller cancellation aborts pending HTTP requests and rejects the call.
 
 ## Uninstall
 

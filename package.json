@@ -8,8 +8,8 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "scripts": {
-    "build": "node --check packages/dsh-weather-tool/index.mjs && node --check scripts/plugin.mjs",
-    "typecheck": "node --check packages/dsh-weather-tool/index.mjs && node --check scripts/plugin.mjs",
+    "build": "node --check packages/dsh-weather-tool/index.mjs && node --check scripts/plugin.mjs && node --check scripts/profile-inspect.mjs",
+    "typecheck": "node --check packages/dsh-weather-tool/index.mjs && node --check scripts/plugin.mjs && node --check scripts/profile-inspect.mjs",
     "test": "node --test",
     "setup": "node scripts/plugin.mjs setup",
     "inspect": "node scripts/plugin.mjs inspect",
