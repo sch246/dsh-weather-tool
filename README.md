@@ -15,7 +15,7 @@ node scripts/plugin.mjs setup
 node scripts/plugin.mjs inspect
 ```
 
-For installation, set `DSH_CHECKOUT` to an absolute Harness 0.2.1-alpha.1 checkout with `apps/cli/lib/bin.js`, `DSH_HOME` to an existing absolute Home directory, and `DSH_PROFILE` to the target profile name. All three are required; no installed CLI or default Home/profile is selected. The optional tool-runtime peer pins the inspected Host API; native Harness compatibility checks reject other versions before installation and boot.
+For installation, set `DSH_CHECKOUT` to an absolute Harness 0.2.1-rc.2 checkout with `apps/cli/lib/bin.js`, `DSH_HOME` to an existing absolute Home directory, and `DSH_PROFILE` to the target profile name. All three are required; no installed CLI or default Home/profile is selected. The optional tool-runtime peer pins the inspected Host API; native Harness compatibility checks reject other versions before installation and boot.
 
 ```sh
 export DSH_CHECKOUT=/absolute/path/to/deepseek-harness

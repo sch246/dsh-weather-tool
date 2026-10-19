@@ -1,7 +1,7 @@
 {
   "$schema": "meta-intent/0.2/state",
   "id": "dsh-weather-tool",
-  "revision": "0.1.0-draft.9",
+  "revision": "0.1.0-draft.10",
   "status": "draft",
   "document": "STATE.md",
   "logs": [
@@ -12,7 +12,8 @@
     "../logs/2026-09-01-harness-alpha2-recomposition.md",
     "../logs/2026-09-01-state-authority-and-runtime-acceptance.md",
     "../logs/2026-09-06-installation-maintenance-map.md",
-    "../logs/2026-09-07-package-workspace.md"
+    "../logs/2026-09-07-package-workspace.md",
+    "../logs/2026-10-19-harness-rc2.md"
   ],
   "protocol": {
     "id": "meta-intent",
@@ -42,7 +43,7 @@
       "kind": "git-repository",
       "uri": "https://github.com/deepseek-ai/deepseek-harness.git",
       "revision": "ddefc45fbc7f8e46dd73185e68295696d1297887",
-      "scope": "0.1.6-alpha.2 API baseline for this source; not installation or semantic acceptance evidence"
+      "scope": "historical 0.1.6-alpha.2 API baseline; not current installation or semantic acceptance evidence"
     },
     {
       "id": "source.installation-map-review",
@@ -56,7 +57,14 @@
       "kind": "git-repository",
       "uri": "https://github.com/deepseek-ai/deepseek-harness.git",
       "revision": "5badb15009ae1756c3afe0ae0cef1faafc290ccc",
-      "scope": "0.2.1-alpha.1 native Bundle and tool API baseline; acceptance belongs to selected deployment"
+      "scope": "historical 0.2.1-alpha.1 native Bundle and tool API baseline; not current deployment acceptance"
+    },
+    {
+      "id": "target.deepseek-harness-0.2.1-rc.2",
+      "kind": "git-repository",
+      "uri": "https://github.com/deepseek-ai/deepseek-harness.git",
+      "revision": "687f282e8625c6b8d11ff58211a90524be2e4317",
+      "scope": "current 0.2.1-rc.2 native Bundle and tool API baseline; deployment acceptance is separate"
     }
   ],
   "activeLocks": [],

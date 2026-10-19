@@ -75,7 +75,7 @@ This package is not a general weather-provider abstraction, a browser weather pa
 
 An import-free ESM entry can register a plain DSH tool definition and avoid unpublished Harness workspace dependencies. A profile bundle supplies the plugin identity while an id-targeted profile override supplies deployment configuration.
 
-The optional `dsh-tools` peer pins the inspected Harness 0.2.1-alpha.1 API without adding an imported runtime dependency. Native Harness compatibility checks own version admission. Each QWeather request combines caller cancellation with the configured timeout; cancellation rejects the call while an ordinary forecast error preserves current conditions.
+The optional `dsh-tools` peer pins the inspected Harness 0.2.1-rc.2 API without adding an imported runtime dependency. Native Harness compatibility checks own version admission. Each QWeather request combines caller cancellation with the configured timeout; cancellation rejects the call while an ordinary forecast error preserves current conditions.
 
 ## Target adaptation
 
@@ -85,7 +85,7 @@ Validate a candidate with an explicit checkout and private Home before installat
 
 ## Target conditions and open evidence
 
-The Host-only contribution requires no Harness source patch or browser client. The alpha.2 target and candidate 1 bind historical compatibility and deployment evidence; neither selects the target for a later operation. This source targets Harness 0.2.1-alpha.1 at `5badb15009ae1756c3afe0ae0cef1faafc290ccc`. Native Harness compatibility checks enforce the exact peer during installation and boot. Inspect the selected Host's Bundle and tool-registration APIs before installation. Linked-package resolution, profile-local override, composed configuration, explicit and default real queries, forecast degradation, lifecycle-owned registration, and credential-preserving uninstall require observation on the selected deployment.
+The Host-only contribution requires no Harness source patch or browser client. The alpha.2 target and candidate 1 bind historical compatibility and deployment evidence; neither selects the target for a later operation. This source targets Harness 0.2.1-rc.2 at `687f282e8625c6b8d11ff58211a90524be2e4317`. Native Harness compatibility checks enforce the exact peer during installation and boot. Inspect the selected Host's Bundle and tool-registration APIs before installation. Linked-package resolution, profile-local override, composed configuration, explicit and default real queries, forecast degradation, lifecycle-owned registration, and credential-preserving uninstall require observation on the selected deployment.
 
 Default inspection compares the selected profile dependency with its exact root lock importer, checks the installed package realpath and identity and the Bundle count, and checks transaction completion. Installation consistency and matching this candidate package path are separate observations. After a successful CLI transaction, setup requires both consistency and this candidate path; removal requires all installation records to be absent. Any mismatch fails the command. This plugin owns no Host patch receipt. Missing target variables report not-inspected; the lock reader uses the selected checkout CLI's installed js-yaml dependency.
 

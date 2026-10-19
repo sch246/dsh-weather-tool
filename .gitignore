@@ -10,3 +10,4 @@ coverage/
 *.bak-*
 *.orig
 cordis.patch.local.yml
+.probe/
