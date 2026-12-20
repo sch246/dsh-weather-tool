@@ -1,5 +1,7 @@
 # dsh-weather-tool
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Installation and maintenance start at [STATE](.intent/state/STATE.md), including target drift, ownership, removal and evidence limits.
 
 A small, Host-only DeepSeek Harness plugin that registers `get_weather` using the QWeather API. It returns current conditions and, when available, a three-day forecast.

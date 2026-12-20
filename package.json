@@ -2,7 +2,7 @@
   "name": "dsh-weather-tool-workspace",
   "private": true,
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "packageManager": "pnpm@10.17.1",
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
